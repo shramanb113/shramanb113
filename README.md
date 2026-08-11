@@ -203,3 +203,13 @@ Implementation notes on storage engines, search algorithms, and OSS contribution
 </div>
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:7C3AED,100:4F46E5&height=100&section=footer" />
+
+
+<!-- GITHUBWALLPAPER:START -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://pub-98d2cd4dac4e4a9d899b190ba95f3ace.r2.dev/cards/36h2ikvsxq6dlcjyyx1jw5no-dark.svg?v=1786435036083">
+  <source media="(prefers-color-scheme: light)" srcset="https://pub-98d2cd4dac4e4a9d899b190ba95f3ace.r2.dev/cards/36h2ikvsxq6dlcjyyx1jw5no-light.svg?v=1786435036083">
+  <img alt="GitHub profile card" src="https://pub-98d2cd4dac4e4a9d899b190ba95f3ace.r2.dev/cards/36h2ikvsxq6dlcjyyx1jw5no-dark.svg?v=1786435036083">
+</picture>
+<p align="right"><sub><a href="https://githubwallpaper.com">made with githubwallpaper.com</a></sub></p>
+<!-- GITHUBWALLPAPER:END -->
