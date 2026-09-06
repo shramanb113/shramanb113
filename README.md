@@ -6,7 +6,7 @@
 
 <br/>
 
-<img src="https://img.shields.io/badge/Jadavpur_University-Mechanical_Engineering_%2724--%2728-4F46E5?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Jadavpur_University_%2724--%2728-4F46E5?style=for-the-badge" />
 <img src="https://img.shields.io/badge/Kolkata%2C_India-8B5CF6?style=for-the-badge&logo=googlemaps&logoColor=white" />
 
 <br/><br/>
@@ -37,6 +37,7 @@ Third-year Mechanical Engineering student at Jadavpur University who taught hims
 
 <p>
 <img src="https://img.shields.io/badge/-Go-4F46E5?style=flat-square&logo=go&logoColor=white" />
+<img src="https://img.shields.io/badge/-Rust-4F46E5?style=flat-square&logo=rust&logoColor=white" />
 <img src="https://img.shields.io/badge/-TypeScript-7C3AED?style=flat-square&logo=typescript&logoColor=white" />
 <img src="https://img.shields.io/badge/-Java-4F46E5?style=flat-square&logo=openjdk&logoColor=white" />
 <img src="https://img.shields.io/badge/-C-7C3AED?style=flat-square&logo=c&logoColor=white" />
@@ -54,12 +55,12 @@ Third-year Mechanical Engineering student at Jadavpur University who taught hims
 
 ### 🤖 Where AI / agentic work shows up
 
-| Area | Evidence |
-|---|---|
-| Semantic search & retrieval | ZENITH — ONNX embeddings fused with BM25 via weighted RRF, Recall@10 0.812 → 0.906 |
-| Agentic frameworks | Building **Argus** on the **Mastra** framework (agent orchestration + RAG pipeline) |
-| RAG systems | **Argus** *(in progress)* — incident root-cause agent mesh, Mastra + pgvector |
-| GSoC track | Targeting **C2SI's b0bot** for GSoC 2027 |
+| Area                        | Evidence                                                                                         |
+| --------------------------- | ------------------------------------------------------------------------------------------------ |
+| Semantic search & retrieval | ZENITH — ONNX embeddings fused with BM25 via weighted RRF, Recall@10 0.812 → 0.906               |
+| RAG infrastructure          | ZeroCache — Rust embedding/LLM response cache for ingestion pipelines                            |
+| Agentic frameworks          | PRs on [mastra-ai/mastra](https://github.com/mastra-ai/mastra) — CLI, server adapters, MCP, embeddings |
+| Observability               | Authz scoping fixes on [lmnr-ai/lmnr](https://github.com/lmnr-ai/lmnr)                           |
 
 ---
 
@@ -71,9 +72,21 @@ Third-year Mechanical Engineering student at Jadavpur University who taught hims
 
 Custom LSM storage engine (WAL → MemTable → SSTable → leveled compaction), inverted posting lists, BM25 lexical ranking fused with ONNX-based semantic retrieval via weighted Reciprocal Rank Fusion, served over gRPC with Prometheus instrumentation and a Cobra CLI.
 
-| Stack | Scale | Performance | Repository |
-|---|---|---|---|
-| Go, gRPC, ONNX, Prometheus | ~120 commits · 29 stars · MS MARCO 100k passages | Recall@10 0.812→0.906 · BM25 latency 284ms→177ms | [ZENITH](https://github.com/shramanb113/ZENITH) |
+| Stack                      | Scale                                            | Performance                                      | Repository                                      |
+| -------------------------- | ------------------------------------------------ | ------------------------------------------------ | ----------------------------------------------- |
+| Go, gRPC, ONNX, Prometheus | ~120 commits · 35 stars · MS MARCO 100k passages | Recall@10 0.812→0.906 · BM25 latency 284ms→177ms | [ZENITH](https://github.com/shramanb113/ZENITH) |
+
+</details>
+
+<details>
+<summary><b>💾 ZeroCache</b> — embedding and LLM response cache for RAG pipelines</summary>
+<br/>
+
+Rust-native, provider-pluggable cache that sits in front of embedding and chat APIs. Exact-match caching for deterministic requests, optional semantic near-match tier, in-process coalescing on concurrent misses.
+
+| Stack                              | Focus                                                      | Repository                                                |
+| ---------------------------------- | ---------------------------------------------------------- | --------------------------------------------------------- |
+| Rust, Redis, OpenAI-compatible APIs | Cut re-embed cost on RAG ingest, CI, and overlapping corpora | [ZeroCache](https://github.com/shramanb113/ZeroCache)     |
 
 </details>
 
@@ -81,10 +94,10 @@ Custom LSM storage engine (WAL → MemTable → SSTable → leveled compaction),
 <summary><b>🔍 Argus</b> — incident root-cause agent mesh <i>(in progress)</i></summary>
 <br/>
 
-Standalone project (not built on ZENITH). Committed to a Mastra/TypeScript end-to-end stack with plain vector RAG via Mastra's built-in pipeline and pgvector as the vector store.
+Standalone project (not built on ZENITH). Mastra/TypeScript end-to-end stack with vector RAG via Mastra's pipeline and pgvector as the store.
 
-| Stack | Status |
-|---|---|
+| Stack                        | Status                                   |
+| ---------------------------- | ---------------------------------------- |
 | Mastra, TypeScript, pgvector | Architecture decided — build in progress |
 
 </details>
@@ -94,23 +107,70 @@ Standalone project (not built on ZENITH). Committed to a Mastra/TypeScript end-t
 ### 🌱 Open Source
 
 <table>
-  <thead align="center">
-    <tr><td><b>📦 Repo</b></td><td><b>🔧 What I did</b></td></tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><a href="https://github.com/internetarchive/Zeno"><b>internetarchive/Zeno</b></a></td>
-      <td>Race condition fix · <a href="https://github.com/internetarchive/Zeno/pull/578">PR #578 merged</a></td>
-    </tr>
-    <tr>
-      <td><a href="https://github.com/supabase-community/supabase-go"><b>supabase-community/supabase-go</b></a></td>
-      <td>SDK improvement · <a href="https://github.com/supabase-community/supabase-go/pull/51">PR #51 merged</a></td>
-    </tr>
-    <tr>
-      <td><a href="https://github.com/kyverno/kyverno"><b>kyverno/kyverno</b></a> <i>(active)</i></td>
-      <td>Kubernetes policy engine (CNCF)</td>
-    </tr>
-  </tbody>
+<thead align="center">
+<tr>
+<td><b>📦 Repo</b></td>
+<td><b>🔧 What I did</b></td>
+<td><b>Status</b></td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/mastra-ai/mastra"><b>mastra-ai/mastra</b></a></td>
+<td>
+<a href="https://github.com/mastra-ai/mastra/pull/22405">#22405</a> CLI: refuse to empty a live dev server <code>.mastra</code> dir<br/>
+<a href="https://github.com/mastra-ai/mastra/pull/20015">#20015</a> server-adapters: enforce body size limit on DELETE<br/>
+<a href="https://github.com/mastra-ai/mastra/pull/22556">#22556</a> MCP: validate <code>structuredContent</code> against <code>outputSchema</code><br/>
+<a href="https://github.com/mastra-ai/mastra/pull/22097">#22097</a> SSE: send error frame and <code>[DONE]</code> on mid-stream failure<br/>
+<a href="https://github.com/mastra-ai/mastra/pull/22151">#22151</a> embeddings: stop defaulting index dims to 1536 on probe failure
+</td>
+<td>merged / closed</td>
+</tr>
+<tr>
+<td><a href="https://github.com/lmnr-ai/lmnr"><b>lmnr-ai/lmnr</b></a></td>
+<td>
+<a href="https://github.com/lmnr-ai/lmnr/pull/2253">#2253</a> prevent body <code>projectId</code> from overriding URL-authorized project<br/>
+<a href="https://github.com/lmnr-ai/lmnr/pull/2250">#2250</a> scope playground update to its owning project
+</td>
+<td>merged / open</td>
+</tr>
+<tr>
+<td><a href="https://github.com/KubeElasti/KubeElasti"><b>KubeElasti/KubeElasti</b></a></td>
+<td>
+<a href="https://github.com/KubeElasti/KubeElasti/pull/368">#368</a> tolerate transient 408 during post-proxy disable window<br/>
+<a href="https://github.com/KubeElasti/KubeElasti/pull/367">#367</a> correct image registry/repository split in demo values
+</td>
+<td>open</td>
+</tr>
+<tr>
+<td><a href="https://github.com/internetarchive/Zeno"><b>internetarchive/Zeno</b></a></td>
+<td>
+<a href="https://github.com/internetarchive/Zeno/pull/574">#574</a> archiver: race, dead code path, remove spin-wait<br/>
+<a href="https://github.com/internetarchive/Zeno/pull/578">#578</a> follow-up on #574<br/>
+<a href="https://github.com/internetarchive/Zeno/pull/573">#573</a> nil entries in <code>flattenTree</code>
+</td>
+<td>open / closed</td>
+</tr>
+<tr>
+<td><a href="https://github.com/supabase-community/supabase-go"><b>supabase-community/supabase-go</b></a></td>
+<td><a href="https://github.com/supabase-community/supabase-go/pull/51">#51</a> CRUD examples for issue #2</td>
+<td>open</td>
+</tr>
+<tr>
+<td><a href="https://github.com/pythonnative/pythonnative"><b>pythonnative/pythonnative</b></a></td>
+<td><a href="https://github.com/pythonnative/pythonnative/pull/76">#76</a> <code>pn doctor --json</code></td>
+<td>open</td>
+</tr>
+<tr>
+<td><a href="https://github.com/wybthon/wybthon"><b>wybthon/wybthon</b></a></td>
+<td>
+<a href="https://github.com/wybthon/wybthon/pull/29">#29</a> migrate tooling pip → uv<br/>
+<a href="https://github.com/wybthon/wybthon/pull/27">#27</a> tests for uncovered form helpers<br/>
+<a href="https://github.com/wybthon/wybthon/pull/17">#17</a> HTML element helpers
+</td>
+<td>merged</td>
+</tr>
+</tbody>
 </table>
 
 ---
@@ -119,8 +179,8 @@ Standalone project (not built on ZENITH). Committed to a Mastra/TypeScript end-t
 
 <div align="center">
 
-| Recognition | Details |
-|---|---|
+| Recognition                       | Details                          |
+| --------------------------------- | -------------------------------- |
 | IEEE JUSB — DoubleSlash Hackathon | Finalist, 750+ participant field |
 
 </div>
@@ -131,26 +191,21 @@ Standalone project (not built on ZENITH). Committed to a Mastra/TypeScript end-t
 
 ```yaml
 current_focus:
-  learning:
-    - Agentic AI architectures via Mastra
-    - Kubernetes-native observability patterns
   building:
+    - ZeroCache — production-ready embedding/LLM cache
     - Argus — incident root-cause agent mesh (Mastra + pgvector)
-    - Kubernetes SRE copilot template (Mastra ecosystem)
-  exploring:
-    - GSoC 2027 with C2SI (b0bot)
+  contributing:
+    - Mastra runtime, CLI, and MCP correctness
+    - Kubernetes-native AI infra (KubeElasti and related)
   open_to:
     - Remote AI infrastructure engineering roles
     - Backend / distributed systems internships
 ```
 
 ```
-Now  →  Q3 2026   Mastra Kubernetes SRE copilot — merge + Argus build-out
-        Q3 2026   CKAD certification
-        Q3 2026   CKA certification
-        Q4 2026   LFX Mentorship Term 3 application
-        2027      GSoC 2027 — targeting C2SI (b0bot)
-        2027      Remote AI-infrastructure engineering role
+Now  →  Q4 2026   ZeroCache hardening + Argus build-out
+                  Mastra and KubeElasti PR follow-through
+        2027      Remote AI-infrastructure / backend internship or role
 ```
 
 ---
@@ -203,7 +258,6 @@ Implementation notes on storage engines, search algorithms, and OSS contribution
 </div>
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:7C3AED,100:4F46E5&height=100&section=footer" />
-
 
 <!-- GITHUBWALLPAPER:START -->
 <picture>
