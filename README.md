@@ -2,7 +2,7 @@
 
 I build storage, search and agent infrastructure, mostly in Go and Rust.
 
-Third-year Mechanical Engineering student at Jadavpur University (2024–28), Kolkata. I taught myself backend and systems engineering by building search and storage from scratch.
+Third-year engineering student at Jadavpur University (2024–28), Kolkata. I taught myself backend and systems engineering by building search and storage from scratch.
 
 **Looking for:** backend, distributed-systems and AI-infrastructure internships, and remote roles.
 
